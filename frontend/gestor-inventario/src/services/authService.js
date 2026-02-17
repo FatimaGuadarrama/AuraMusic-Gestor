@@ -1,5 +1,15 @@
 import axiosInstance from '../utils/axiosInstance';
 import { API_PATHS } from '../utils/apiPaths';
+const API = import.meta.env.VITE_API_URL;
+
+export async function loginUser(credentials) {
+  const response = await fetch(`${API}/api/auth/login`, {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify(credentials),
+  });
+  return response.json();
+}
 
 const login = async (email, password) => {
     try {

@@ -6,6 +6,8 @@ import { Link } from "react-router-dom";
 import productService from "../../services/productService";
 import Spinner from "../../components/common/Spinner";
 
+const API = import.meta.env.VITE_API_URL;
+
 const ProductListPage = () => {
   const [products, setProducts] = useState([]);
   const [loading, setLoading] = useState(true);
@@ -13,7 +15,6 @@ const ProductListPage = () => {
   const [uploadFile, setUploadFile] = useState(null);
   const [showEditModal, setShowEditModal] = useState(false);
   const [editProduct, setEditProduct] = useState(null);
-  const [editUploadFile, setEditUploadFile] = useState(null);
 
   const fetchProducts = async () => {
     try {
@@ -110,7 +111,7 @@ const ProductListPage = () => {
                 <img
                   src={
                     product.foto_producto
-                      ? `http://localhost:8000/uploads/images/${product.foto_producto}`
+                      ? `${API}/uploads/images/${product.foto_producto}`
                       : "/no-image.png"
                   }
                   alt={product.nombre}

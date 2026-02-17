@@ -2,7 +2,8 @@ import React, { useEffect, useState } from "react";
 import { useParams, Link } from "react-router-dom";
 import productService from "../../services/productService";
 import Spinner from "../../components/common/Spinner";
-import { BASE_URL } from "../../utils/apiPaths";
+
+const API = import.meta.env.VITE_API_URL;
 
 const ProductDetailPage = () => {
   const { id } = useParams();
@@ -61,7 +62,7 @@ const ProductDetailPage = () => {
             <img
               src={
                 product.foto_producto
-                  ? `http://localhost:8000/uploads/images/${product.foto_producto}`
+                  ? `${API}/uploads/images/${product.foto_producto}`
                   : "/no-image.png"
               }
               alt={product.nombre}
